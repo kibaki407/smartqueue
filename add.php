@@ -1,35 +1,23 @@
 <?php
-error_reporting(E_ALL);
-ini_set('display_errors',1);
-require_once __DIR__ . '/db.php';
+require_once 'db.php';
 
-if($_SERVER["REQUEST_METHOD"] == "POST"){
+$name=$_POST['customer_name'];
+$phone=$_POST['phone'];
+$email=$_POST['email'];
+$service=$_POST['service'];
 
-    $name = $_POST['customer_name'] ?? '';
-    $service = $_POST['service'] ?? '';
+if($service=="Billing") $code="A";
+if($service=="Customer Care") $code="B";
+if($service=="Technical Support") $code="C";
 
-    if($name == '' || $service == ''){
-        die("Form data missing.");
-    }
+$result=$conn->query("SELECT COUNT(*) as total FROM queue WHERE service='$service'");
+$row=$result->fetch_assoc();
 
-    // Get last ticket number
-    $result = $conn->query("SELECT MAX(ticket_number) AS last_ticket FROM queue");
-    $row = $result->fetch_assoc();
-    $ticket = ($row['last_ticket'] ?? 0) + 1;
+$num=$row['total']+1;
+$ticket=$code.str_pad($num,3,"0",STR_PAD_LEFT);
 
-    // Insert customer
-    $sql = "INSERT INTO queue (customer_name, service, ticket_number)
-            VALUES ('$name','$service','$ticket')";
+$conn->query("INSERT INTO queue(ticket,customer_name,phone,email,service)
+VALUES('$ticket','$name','$phone','$email','$service')");
 
-    if($conn->query($sql)){
-        echo "<h2>Customer Added Successfully</h2>";
-        echo "<p>Your Ticket Number: <b>$ticket</b></p>";
-        echo "<a href='index.php'>Back to Queue</a>";
-    }else{
-        echo "Error: " . $conn->error;
-    }
-
-}else{
-    echo "Invalid request.";
-}
+header("Location:index.php");
 ?>

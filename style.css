@@ -1,40 +1,96 @@
-body{
-    font-family: Arial;
-    text-align:center;
-    background:#f4f4f4;
+/* GENERAL */
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    margin: 0;
+    padding: 0;
 }
 
-h1{
-    background:#2196F3;
-    color:white;
-    padding:15px;
+/* HEADER */
+h1 {
+    text-align: center;
+    background: #2c3e50;
+    color: white;
+    padding: 15px;
+    margin: 0;
 }
 
-table{
-    margin:auto;
-    border-collapse:collapse;
-    width:60%;
-    background:white;
+/* CONTAINER */
+.container {
+    width: 80%;
+    margin: auto;
+    padding: 20px;
 }
 
-table, th, td{
-    border:1px solid black;
-    padding:10px;
+/* FORM */
+form {
+    background: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
 }
 
-button{
-    padding:10px 20px;
-    background:green;
-    color:white;
-    border:none;
-    cursor:pointer;
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
 }
 
-button:hover{
-    background:#006400;
+button {
+    background: #27ae60;
+    color: white;
+    border: none;
+    padding: 10px;
+    width: 100%;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
 }
 
-input, select{
-    padding:10px;
-    margin:5px;
+button:hover {
+    background: #219150;
+}
+
+/* TABLE */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+table th, table td {
+    padding: 10px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+
+table th {
+    background: #2c3e50;
+    color: white;
+}
+
+/* LINKS */
+a {
+    display: inline-block;
+    margin: 10px 0;
+    text-decoration: none;
+    color: #2980b9;
+}
+
+/* DISPLAY SCREEN */
+.display {
+    text-align: center;
+    margin-top: 100px;
+}
+
+.display h1 {
+    font-size: 80px;
+    color: #e74c3c;
+}
+
+.display p {
+    font-size: 30px;
 }
